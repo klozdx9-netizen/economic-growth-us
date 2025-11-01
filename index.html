@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Economic Growth Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-light: #4285f4;
+            --secondary: #f8f9fa;
+            --accent: #34a853;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --highlight: #fbbc05;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 5%;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.8rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .page {
+            display: none;
+            padding: 4rem 5%;
+            min-height: 100vh;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .section {
+            margin: 3rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-light);
+            margin: 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin: 1.2rem 0 0.8rem;
+        }
+        
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            background-color: rgba(251, 188, 5, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stats-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .stats-box:hover {
+            transform: scale(1.03);
+        }
+        
+        .stats-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .stats-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .comparison {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--secondary);
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .comparison::before {
+            content: """;
+            position: absolute;
+            top: 0;
+            left: 1rem;
+            font-size: 4rem;
+            color: var(--border);
+            line-height: 1;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-card {
+            background: var(--secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-thumb {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .play-icon {
+            color: white;
+            font-size: 4rem;
+            opacity: 0.8;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .tags {
+            display: flex;
+            margin: 0.5rem 0;
+        }
+        
+        .tag {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+        
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--highlight);
+        }
+        
+        .references {
+            list-style: none;
+        }
+        
+        .references li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .references a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .references a i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+        
+        .references a:hover {
+            color: var(--highlight);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <div class="logo">U.S. Economic Growth Project</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="team">Who We Are</a></li>
+                <li><a href="#" class="nav-link" data-page="information">Information</a></li>
+                <li><a href="#" class="nav-link" data-page="sustainability">Sustainability</a></li>
+                <li><a href="#" class="nav-link" data-page="charts">Charts & Data</a></li>
+                <li><a href="#" class="nav-link" data-page="media">Videos & Media</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <div class="section">
+                <h1>U.S. Economic Growth: Measurement, Drivers, and Sustainability</h1>
+                <p>This project analyzes the United States economy — its measurement methods, growth drivers, and sustainability challenges. As the world's largest economy, the U.S. offers fascinating insights into economic principles at work on a massive scale.</p>
+                
+                <div class="stats-box">
+                    <div class="stats-title">2024 Real GDP</div>
+                    <div class="stats-value">$20.18 Trillion</div>
+                    <div class="stats-desc">World's largest economy</div>
+                </div>
+                
+                <p>The U.S. economy experienced <span class="highlight">2.8% growth in 2024</span>, demonstrating resilience in a complex global environment. This growth rate remains steady despite various economic challenges and shifting global dynamics.</p>
+                
+                <div class="comparison">
+                    <p>As the largest economy in the world, with a real GDP of around $20.18 trillion in 2024 and a growth rate of 2.8% (based on data from the U.S. Bureau of Economic Analysis), even small percentage changes represent very large amounts of money, often hundreds of billions of dollars. For example, even though India, which is the 4th-largest economy in the world, grew about 6.5% in 2024, which is approximately double the growth rate of the U.S. in percentage terms, the U.S. increase in output was $566 billion, much larger than India's $221 billion because the U.S. economy is bigger. Understanding these percentages in context is important, as it shows that even the smallest percentages matter when it comes to GDP in the U.S.</p>
+                </div>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Measurement</h3>
+                        <p>Understanding how economic growth is quantified through metrics like GDP, productivity, and inflation adjustments.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Drivers</h3>
+                        <p>Exploring the factors that propel economic expansion from innovation to policy impacts.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Sustainability</h3>
+                        <p>Assessing the long-term viability of growth patterns considering environmental and social impacts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Who We Are Page -->
+        <div class="page" id="team">
+            <h1>Our Economics Project Team</h1>
+            <p>We are four high school students passionate about macroeconomics and the complex systems that drive national economies. Through this project, we've dedicated our efforts to understanding the multifaceted nature of U.S. economic growth.</p>
+            
+            <div class="section">
+                <h2>Our Approach</h2>
+                <p>We divided our research into key areas, each team member specializing in a specific aspect of economic growth:</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">K</div>
+                        <h3>Khaled</h3>
+                        <p><strong>Supply, Demand & Efficiency</strong></p>
+                        <p>Analyzing how market dynamics, resource allocation, and operational efficiency shape productivity metrics and growth trends</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">S</div>
+                        <h3>Sara</h3>
+                        <p><strong>GDP Measurement Architect</strong></p>
+                        <p>Decoding sophisticated economic metrics and refining measurement techniques for accurate growth quantification</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">J</div>
+                        <h3>Julia</h3>
+                        <p><strong>Policy & Institutional Analyst</strong></p>
+                        <p>Investigating governmental frameworks, regulatory environments, and policy mechanisms that catalyze economic acceleration</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">S</div>
+                        <h3>Saad</h3>
+                        <p><strong>Sustainability Evaluator</strong></p>
+                        <p>Assessing long-term growth viability and environmental balance to determine economic development sustainability</p>
+                    </div>
+                </div>
+                
+                <h2>Our Methodology</h2>
+                <p>We utilized authoritative sources such as the Bureau of Economic Analysis and the Bureau of Labor Statistics. Each team member took responsibility for researching different institutional structures, including the Federal Reserve system, government policies, and educational systems that foster innovation.</p>
+                
+                <div class="card">
+                    <h3>Collaborative Research Process</h3>
+                    <p>Our workflow included regular team meetings, peer-reviewed research, collaborative analysis of findings, and joint presentation development. We synthesized information from diverse sources to create a comprehensive view of U.S. economic growth.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Information Page -->
+        <div class="page" id="information">
+            <h1>Understanding U.S. Economic Growth</h1>
+            
+            <div class="section">
+                <h2>How Growth is Measured</h2>
+                <p>The U.S. tracks economic growth using several key measures:</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>GDP (Gross Domestic Product)</h3>
+                        <p>Based on the United States Bureau of Economic Analysis, the main way to measure growth in the U.S. in the past two decades is REAL GDP, using the expenditure approach — adding household spending, business investment, government purchases, and net exports. In 2024, real GDP grew 2.8%, showing the economy is actually growing.</p>
+                    </div>
+                    <div class="card">
+                        <h3>GDP per Capita</h3>
+                        <p>The United States also uses GDP per capita as a second way to measure growth, dividing total output by population to track how growth affects individuals.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Productivity</h3>
+                        <p>Based on the Bureau of Labor Statistics, productivity is also measured as a third way to gauge growth, tracking output per worker or per hour to show how efficiently the economy produces goods and services. Together, these measures let the U.S. monitor and manage economic growth in real time.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Growth Drivers</h2>
+                <p>Several interconnected factors propel U.S. economic growth:</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Supply Side & Labor Quality</h3>
+                        <p>The Federal Reserve is the central bank of the United States, and it helps keep the economy stable and growing. During the 2007‑2008 financial crisis, the Fed cut interest rates by about 3.25% (from 5.25% in September 2007 to 2% in April 2008), making it cheaper for businesses and families to borrow money. This encouraged companies to invest and hire more workers, while people kept spending on homes, cars, and other goods, which boosted the U.S. economy. Companies like Amazon contributed to growth by creating millions of jobs, building fulfillment centers, and investing in technology. From 2010 to 2024, Amazon's investments added over $1 trillion to U.S. GDP and supported nearly 5 million jobs.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Government Spending & Demand Side</h3>
+                        <p>Consumer spending drives growth — in 2021, Americans spent over $14.6 trillion, about 68% of GDP. Government spending, such as the 2020 CARES Act, helped the economy recover. Better resource allocation through AI and automation in manufacturing allows firms to produce more efficiently, increasing overall output.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Technological Innovation</h3>
+                        <p>Tech giants like NVIDIA drive innovation through advanced processors, AI systems, and cloud computing solutions. Companies like OpenAI contribute through AI research breakthroughs such as GPT models, while firms like AMD provide essential computing hardware that powers innovation across industries.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Policy Framework</h3>
+                        <p>Selected government policies like infrastructure investment bills, research & development tax credits, and trade policies create environments conducive to innovation, entrepreneurship, and market expansion, fueling economic expansion and resilience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sustainability & Desirability Page -->
+        <div class="page" id="sustainability">
+            <h1>Sustainability & Desirability of U.S. Economic Growth</h1>
+            
+            <div class="section">
+                <h2>Economic Size vs. Sustainable Development</h2>
+                <div class="card">
+                    <p>Yes, the U.S. has the largest economy in the world and the highest GDP, which is impressive. But it also comes with serious downsides. The U.S. has the largest total national debt, around $37.3 trillion, meaning much government money goes to debt repayment instead of research, technology, and living standards.</p>
+                    
+                    <p>Focusing on GDP growth has also caused environmental challenges: from 2021–2023, nearly half of Americans lived in areas with dangerous air pollution. Climate-driven wildfires in states like California and Oregon (2006–2020) caused about 15,000 premature deaths and $160 billion in losses. Plastic production alone contributes roughly 232 million metric tons of greenhouse gases annually.</p>
+                    
+                    <p>While a large economy is advantageous, it carries costs affecting people's lives, health, and the planet. Future growth must balance economic expansion with environmental stewardship and social equity to ensure long-term sustainability.</p>
+                </div>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Debt Sustainability</h3>
+                        <p>The U.S. national debt has reached unprecedented levels, requiring significant portions of the federal budget for interest payments rather than productive investments in infrastructure, education, and innovation.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Environmental Costs</h3>
+                        <p>Economic growth correlates with environmental degradation, resource depletion, and climate challenges that threaten long-term viability and quality of life.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Social Inequities</h3>
+                        <p>Concentration of wealth and opportunity gaps create societal tensions that undermine the desirability of growth patterns measured purely by GDP metrics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Page -->
+        <div class="page" id="charts">
+            <h1>U.S. Economic Growth Visualization</h1>
+            <p>Explore key economic indicators through interactive visualizations</p>
+            
+            <div class="section">
+                <h2>U.S. Real GDP Growth (2005-2024)</h2>
+                <p>Tracking the year-over-year percentage change in inflation-adjusted GDP. The data demonstrates economic resilience through various challenges including the post-recession recovery and pandemic rebound.</p>
+                <div class="chart-container">
+                    <canvas id="gdpChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>GDP per Capita Trends (2005-2024)</h2>
+                <p>Measures economic output per person, indicating average living standards and productivity over time.</p>
+                <div class="chart-container">
+                    <canvas id="perCapitaChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Unemployment Rate vs. GDP Growth (2005–2024)</h2>
+                <p>Correlation between economic growth and employment trends, showing how GDP expansion impacts job markets.</p>
+                <div class="chart-container">
+                    <canvas id="unemploymentChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Videos Page -->
+        <div class="page" id="media">
+            <h1>Multimedia Resources</h1>
+            <p>Learn more about U.S. economic growth through our videos and presentations</p>
+            
+            <div class="video-grid">
+                <a href="https://www.youtube.com/watch?v=zmlq5dl7fJ8" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>U.S. Economic Growth Overview</h3>
+                            <p>Comprehensive introduction to America's economic expansion, patterns, and significance.</p>
+                            <div class="tags">
+                                <span class="tag">Overview</span>
+                                <span class="tag">Economy</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://www.youtube.com/watch?v=ZSZUT5Irhrg" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>How GDP is Measured</h3>
+                            <p>Detailed explanation of methods and metrics used to calculate national growth.</p>
+                            <div class="tags">
+                                <span class="tag">Measurement</span>
+                                <span class="tag">GDP</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://www.youtube.com/watch?v=tx6S1zEGLtY" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Unemployment vs. GDP Growth</h3>
+                            <p>Analysis of the inverse relationship between economic expansion and job markets.</p>
+                            <div class="tags">
+                                <span class="tag">Employment</span>
+                                <span class="tag">Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://www.youtube.com/watch?v=YJ_jW6T1yGQ" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Federal Reserve Role</h3>
+                            <p>Exploring how monetary policy and interest rates steer economic direction.</p>
+                            <div class="tags">
+                                <span class="tag">Fed</span>
+                                <span class="tag">Policy</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://www.youtube.com/watch?v=9_28_zCdmOs" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Companies Driving GDP</h3>
+                            <p>Profiling Amazon, AMD, OpenAI and their impacts on economic expansion.</p>
+                            <div class="tags">
+                                <span class="tag">Companies</span>
+                                <span class="tag">Innovation</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://www.youtube.com/watch?v=jUYKbZ9DnoA" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Sustainability Challenges</h3>
+                            <p>Environmental and social impacts of constant economic growth.</p>
+                            <div class="tags">
+                                <span class="tag">Sustainability</span>
+                                <span class="tag">Future</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>U.S. Economic Growth Project</h4>
+                <p>A comprehensive analysis of U.S. economic growth patterns, measurement techniques, driving factors, and sustainability challenges.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Project Navigation</h4>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="team">Who We Are</a></li>
+                    <li><a href="#" class="nav-link" data-page="information">Information</a></li>
+                    <li><a href="#" class="nav-link" data-page="sustainability">Sustainability</a></li>
+                    <li><a href="#" class="nav-link" data-page="charts">Charts & Data</a></li>
+                    <li><a href="#" class="nav-link" data-page="media">Videos & Media</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Research References</h4>
+                <ul class="references">
+                    <li><a href="https://www.bea.gov" target="_blank"><i class="fas fa-external-link-alt"></i> Bureau of Economic Analysis (BEA)</a></li>
+                    <li><a href="https://www.bls.gov" target="_blank"><i class="fas fa-external-link-alt"></i> Bureau of Labor Statistics (BLS)</a></li>
+                    <li><a href="https://www.worldbank.org" target="_blank"><i class="fas fa-external-link-alt"></i> The World Bank</a></li>
+                    <li><a href="https://www.federalreserve.gov" target="_blank"><i class="fas fa-external-link-alt"></i> Federal Reserve</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>Educational Project by Khaled, Sara, Julia, and Saad | &copy; 2024 U.S. Economic Growth Project</p>
+        </div>
+    </footer>
+
+    <script>
+        // Handle page navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update active navigation link
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // GDP Growth Chart (2005-2024)
+            const gdpCtx = document.getElementById('gdpChart').getContext('2d');
+            const gdpChart = new Chart(gdpCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2005', '2006', '2007', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Real GDP Growth (%)',
+                        data: [3.5, 2.8, 2.0, -0.3, -2.5, 2.5, 1.6, 2.3, 1.8, 2.4, 2.9, 1.7, 2.3, 2.9, 2.2, -3.5, 5.7, 2.2, 2.5, 2.8],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Annual Growth Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // GDP per Capita Chart (2005-2024)
+            const perCapitaCtx = document.getElementById('perCapitaChart').getContext('2d');
+            const perCapitaChart = new Chart(perCapitaCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2005', '2006', '2007', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'GDP per Capita (Current $)',
+                        data: [42000, 43000, 44000, 44500, 42500, 43200, 44000, 45000, 46000, 48000, 49000, 50200, 51000, 52200, 53700, 54700, 56400, 58200, 60000, 56000, 61000, 63200, 64500, 66200],
+                        fill: true,
+                        backgroundColor: 'rgba(52, 168, 83, 0.2)',
+                        borderColor: 'rgb(52, 168, 83)',
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'USD'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Unemployment Rate vs. GDP Growth Chart
+            const unemploymentCtx = document.getElementById('unemploymentChart').getContext('2d');
+            const unemploymentChart = new Chart(unemploymentCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2005', '2006', '2007', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'GDP Growth (%)',
+                        data: [3.5, 2.8, 2.0, -0.3, -2.5, 2.5, 1.6, 2.3, 1.8, 2.4, 2.9, 1.7, 2.3, 2.9, 2.2, -3.5, 5.7, 2.2, 2.5, 2.8],
+                        borderColor: 'rgb(26, 115, 232)',
+                        yAxisID: 'y',
+                        tension: 0.3
+                    }, {
+                        label: 'Unemployment Rate (%)',
+                        data: [5.1, 4.6, 4.6, 7.3, 9.5, 9.6, 8.9, 8.1, 7.4, 6.2, 5.3, 4.9, 4.4, 3.9, 3.5, 8.1, 5.3, 3.6, 3.4, 3.6],
+                        borderColor: 'rgb(251, 188, 5)',
+                        yAxisID: 'y1',
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'GDP Growth (%)'
+                            },
+                            min: -5,
+                            max: 8
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Unemployment (%)'
+                            },
+                            min: 2,
+                            max: 12,
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
